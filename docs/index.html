@@ -37,6 +37,7 @@
 
       <nav class="main-nav" aria-label="Navegação principal">
         <a class="nav-link" href="#gates">Os 5 Gates</a>
+        <a class="nav-link" href="#ritual">Ritual Novo Site</a>
         <a class="nav-link" href="#comparativo">Antes e Depois</a>
         <a class="nav-link" href="#instalacao">Instalação</a>
         <button id="cursor-toggle-btn" class="cursor-toggle-btn" type="button" aria-pressed="true">Ponteiro: Lápis</button>
@@ -68,7 +69,7 @@
         </h1>
 
         <p class="hero-lead">
-          Uma skill aberta para agentes de código que proíbe HTML, CSS ou React antes de você definir sentimento, moodboard real e um rascunho estrutural aprovado.
+          Uma skill aberta para agentes de código que proíbe HTML, CSS ou React antes de você definir sentimento, montar sua pasta <code>referencias/</code> por pedaços do site, podar o <code>regras.md</code> e aprovar o rascunho.
         </p>
 
         <div class="hero-actions">
@@ -103,7 +104,7 @@
               <li><strong>Emoção em 3 adjetivos:</strong> ex. humano, manual, rasurado.</li>
               <li><strong>Superfície:</strong> papel creme, nanquim, jornal ou vidro fosco.</li>
               <li><strong>Paleta travada:</strong> máximo 2 neutros e 1 cor de destaque.</li>
-              <li><strong>Tipografia:</strong> serif editorial + manuscrito nas margens.</li>
+              <li><strong>Pasta do projeto:</strong> rode <code>init_site_flow.py</code> para abrir <code>referencias/</code> e <code>regras.md</code>.</li>
             </ul>
             <div class="gate-interactive-box">
               <p class="gate-interactive-title">Monte seu DESIGN_SPEC:</p>
@@ -128,15 +129,14 @@
           </div>
           <div class="gate-card-body">
             <span class="gate-badge">Gate 2 · STOP AND WAIT</span>
-            <h3 class="gate-heading"><span class="hand-underline">Caça de Referências</span></h3>
-            <p>Antes de pedir código, você traz 2 ou 3 referências visuais concretas de acervos reais:</p>
+            <h3 class="gate-heading"><span class="hand-underline">Caça por Pedaços + Regras</span></h3>
+            <p>Salve de 8 a 12 prints na pasta <code>referencias/</code> divididos por peça, gere o <code>regras.md</code> e pode o que não curtiu:</p>
             <ul class="gate-list">
-              <li><strong>Mood e texturas:</strong> <code>are.na</code>, <code>cosmos.so</code>, <code>savee.it</code>.</li>
-              <li><strong>Editorial:</strong> <code>godly.website</code>, <code>siteinspire.com</code>.</li>
-              <li><strong>Fluxos UX:</strong> <code>mobbin.com</code>, <code>refero.design</code>.</li>
-              <li><strong>Movimento:</strong> <code>tympanus.net/codrops</code>, <code>lottiefiles.com</code>.</li>
+              <li><strong>Macro (<code>home/</code>):</strong> <code>awwwards.com</code>, <code>minimal.gallery</code>, <code>scrolltide.co</code>, <code>are.na</code>, <code>godly.website</code>.</li>
+              <li><strong>Os Pedaços:</strong> <code>navbar.gallery</code> (<code>menu/</code>), <code>footer.design</code> (<code>rodape/</code>), <code>404s.design</code> (<code>404/</code>).</li>
+              <li><strong>Fluxos UX:</strong> <code>mobbin.com</code>, <code>refero.design</code>, <code>cosmos.so</code>.</li>
             </ul>
-            <p>O agente extrai tokens exatos (hex, ritmo, easing) para o <code>DESIGN_SPEC</code>.</p>
+            <p>O agente lê os prints e escreve o <code>regras.md</code>. <strong>Você lê, apaga o que destoa e salva.</strong></p>
           </div>
         </article>
 
@@ -148,12 +148,12 @@
           </div>
           <div class="gate-card-body">
             <span class="gate-badge">Gate 3 · STOP AND CONFIRM</span>
-            <h3 class="gate-heading"><span class="hand-underline">Esboço na Mão</span></h3>
-            <p>Você envia a foto de um rascunho no papel ou aprova um mapa estrutural em ASCII adaptado ao Gate 1 e 2.</p>
+            <h3 class="gate-heading"><span class="hand-underline">Esboço + Pedido Curto</span></h3>
+            <p>Você envia foto do rascunho no papel ou aprova o mapa em ASCII cruzado com o <code>regras.md</code>.</p>
             <ul class="gate-list">
-              <li>Nenhum arquivo HTML/CSS/React nasce antes do seu "OK".</li>
-              <li>Define tensão de layout, margens e hierarquia real.</li>
-              <li>Corta seções vazias de template que ninguém pediu.</li>
+              <li>Nenhum arquivo nasce antes do seu "OK".</li>
+              <li><strong>Pedido curto:</strong> depois de podar o <code>regras.md</code>, basta mandar: <code>Lê regras.md, usa a pasta referencias/ e cria a página.</code></li>
+              <li>A referência e as regras já estão na pasta, evitando desvio de estilo.</li>
             </ul>
           </div>
         </article>
@@ -166,12 +166,12 @@
           </div>
           <div class="gate-card-body">
             <span class="gate-badge">Gate 4 · BESPOKE ASSETS</span>
-            <h3 class="gate-heading"><span class="hand-underline">Aquarela e Lottie</span></h3>
-            <p>Quando o projeto pede arte orgânica ou movimento vetorial, ícones prontos ficam de fora:</p>
+            <h3 class="gate-heading"><span class="hand-underline">Arte + Primitivas Adaptadas</span></h3>
+            <p>Combine arte autoral com componentes prontos reskinados para as cores do seu <code>regras.md</code>:</p>
             <ul class="gate-list">
-              <li><strong>Arte orgânica:</strong> invoca <code>watercolor-obj</code> ou <code>watercolor-obj-p5</code> (<code>morikyl/skills</code>).</li>
-              <li><strong>Movimento vetorial:</strong> usa <code>@lottiefiles/creator-mcp</code> para editar Lottie JSON ao vivo.</li>
-              <li><strong>Nanquim autoral:</strong> ilustrações e micro-animações com personalidade.</li>
+              <li><strong>Orgânico e Vetorial:</strong> <code>watercolor-obj-p5</code> (<code>p5.brush</code>) e <code>@lottiefiles/creator-mcp</code>.</li>
+              <li><strong>Componentes (<code>componentes/</code>):</strong> <code>21st.dev</code> (<code>Copy prompt</code>), <code>shadcn/ui</code> e <code>Aceternity UI</code> adaptados ao tema.</li>
+              <li><strong>Motion JS:</strong> <code>animejs.com</code> para transições e sequências em código.</li>
             </ul>
           </div>
         </article>
@@ -187,10 +187,64 @@
             <h3 class="gate-heading"><span class="hand-underline">Iteração Intencional e Rasura</span></h3>
             <p>O primeiro rascunho nunca é o final. O agente executa duas checagens explícitas após renderizar no navegador:</p>
             <ul class="gate-list">
-              <li><strong>Tipografia e movimento:</strong> contraste WCAG AA verificado, easing não-linear e navegação completa via teclado.</li>
-              <li><strong>Auditoria Anti-Slop:</strong> risca gradientes roxos genéricos, grids de cards idênticos, estatísticas inventadas e botões mortos.</li>
+              <li><strong>Tipografia, peças e movimento:</strong> contraste WCAG AA, easing não-linear, teclado funcional, desktop <code>1440px</code> e mobile <code>375px</code> sem overflow, além de checar <code>menu</code>, <code>rodape</code> e <code>404</code>.</li>
+              <li><strong>Auditoria Anti-Slop:</strong> risca gradientes roxos genéricos, grids de cards idênticos, estatísticas inventadas, botões mortos e componentes colados sem adaptar ao <code>regras.md</code>.</li>
             </ul>
           </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Ritual para Todo Site Novo -->
+    <section id="ritual" class="section-block" aria-labelledby="ritual-titulo">
+      <div class="section-header">
+        <h2 id="ritual-titulo" class="section-title">Ritual para Todo Site Novo</h2>
+        <span class="section-meta">pasta referencias/ + regras.md + pedido curto</span>
+      </div>
+
+      <div class="ritual-grid">
+        <article class="ritual-card">
+          <span class="gate-badge">PASSO A PASSO NO DISCO</span>
+          <h3>1. Monte a pasta <code>referencias/</code></h3>
+          <p>Em vez de tentar explicar estilo do zero no chat, separe de 8 a 12 prints por peça do site antes de codar:</p>
+          <pre class="code-block">meu-novo-site/
+├── referencias/
+│   ├── home/         # awwwards, minimal.gallery, scrolltide
+│   ├── menu/         # navbar.gallery
+│   ├── rodape/       # footer.design
+│   ├── 404/          # 404s.design
+│   └── componentes/  # 21st.dev, shadcn, aceternity, anime.js
+└── regras.md         # regras extraidas e podadas por voce</pre>
+          <pre id="cmd-init-flow" class="code-block">python tools/init_site_flow.py ./meu-novo-site</pre>
+          <div>
+            <button class="btn-outline" type="button" data-copy-target="cmd-init-flow">Copiar comando</button>
+          </div>
+        </article>
+
+        <article class="ritual-card">
+          <span class="gate-badge">EXTRACAO + PODA + EXECUCAO</span>
+          <h3>2. Gere, pode e peça curto</h3>
+          <p>Peça para o agente transformar os prints em regras, apague o que destoar do seu gosto e dispare o pedido curto:</p>
+
+          <div class="ritual-prompt-group">
+            <p class="ritual-prompt-label">Prompt 1 (gerar regras.md para você podar):</p>
+            <pre id="prompt-regras" class="code-block code-block--wrap">Olha essas telas em referencias/ e escreve regras.md com cores, fontes, espaçamentos e raios.</pre>
+            <div>
+              <button class="btn-outline" type="button" data-copy-target="prompt-regras">Copiar prompt 1</button>
+            </div>
+          </div>
+
+          <div class="ritual-prompt-group">
+            <p class="ritual-prompt-label">Prompt 2 (pedido curto após podar regras.md):</p>
+            <pre id="prompt-build" class="code-block code-block--wrap">Lê regras.md, usa a pasta referencias/ e cria a página.</pre>
+            <div>
+              <button class="btn-ink" type="button" data-copy-target="prompt-build">Copiar prompt 2</button>
+            </div>
+          </div>
+
+          <p class="hand-note hand-note--red" style="margin: 0.25rem 0 0;">
+            segredo: leia regras.md, apague o que não curtiu e salve antes do pedido curto.
+          </p>
         </article>
       </div>
     </section>

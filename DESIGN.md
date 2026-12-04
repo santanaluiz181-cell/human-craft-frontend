@@ -26,4 +26,5 @@
 
 ## Anti-Slop Locks
 - Zero purple/blue gradients, zero generic rounded-xl card grids, zero floating SaaS shadows, zero em-dashes, zero fabricated stats or testimonials.
-- Every interactive control (tabs, copy command, slop-strike demo, cursor toggle) has real behavior and keyboard accessibility.
+- Every interactive control (copy command, ritual prompts, slop-strike demo, cursor toggle, mood chips) has real behavior and keyboard accessibility.
+- New-site workflow section (`#ritual`) reuses the same ruled/paper-soft container tokens without introducing extra accent colors.
