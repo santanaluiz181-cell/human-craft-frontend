@@ -4,3 +4,7 @@ node_modules/
 .agents/
 *.log
 organizer.md
+__pycache__/
+*.pyc
+render_demo/
+render_out/

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doc Motion Studio | Cartela & Lower-Third</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/p5.brush@1.0.3/dist/p5.brush.min.js"></script>
+  <style>
+    :root {
+      --paper: #F2EBDD;
+      --aged: #D8CBB3;
+      --graphite: #292821;
+      --rasura: #A64B3C;
+      --pencil: #68765B;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--graphite);
+      font-family: "IBM Plex Sans", sans-serif;
+    }
+
+    body.is-alpha {
+      background: transparent !important;
+    }
+
+    #brush-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    #brush-stage canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    .scene-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 7vw;
+    }
+
+    body.mode-lower-third .scene-layer {
+      align-items: flex-end;
+      padding: 4.5vw 6vw;
+    }
+
+    .card-frame {
+      position: relative;
+      max-width: 960px;
+      padding: 2.6rem 3rem;
+      background: rgba(242, 235, 221, 0.92);
+      border: 2px solid var(--graphite);
+      opacity: var(--card-opacity, 1);
+      transform: translateY(var(--card-y, 0px));
+    }
+
+    body.mode-lower-third .card-frame {
+      max-width: 680px;
+      padding: 1.4rem 2.1rem;
+    }
+
+    .chapter-tag {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: clamp(0.85rem, 1.3vw, 1.05rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #4A563F;
+      margin: 0 0 0.7rem;
+      opacity: var(--tag-opacity, 1);
+    }
+
+    .doc-title {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2.8rem, 5.5vw, 5.2rem);
+      line-height: 1.05;
+      margin: 0 0 0.85rem;
+      color: var(--graphite);
+      opacity: var(--title-opacity, 1);
+    }
+
+    body.mode-lower-third .doc-title {
+      font-size: clamp(2rem, 3.4vw, 3.1rem);
+      margin-bottom: 0.35rem;
+    }
+
+    .strike-wrap {
+      position: relative;
+      display: inline-block;
+      padding: 0 0.08em;
+    }
+
+    .strike-svg {
+      position: absolute;
+      left: -3%;
+      top: 48%;
+      width: 106%;
+      height: 18px;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .strike-path {
+      fill: none;
+      stroke: var(--rasura);
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-dasharray: 320;
+      stroke-dashoffset: var(--strike-offset, 0);
+    }
+
+    .correction-above {
+      position: absolute;
+      left: 6%;
+      top: -0.6em;
+      font-family: "Caveat", cursive;
+      font-size: 0.54em;
+      color: var(--rasura);
+      transform: rotate(-4deg);
+      white-space: nowrap;
+      opacity: var(--correction-opacity, 1);
+    }
+
+    .doc-subtitle {
+      font-family: "IBM Plex Sans", sans-serif;
+      font-size: clamp(1rem, 1.6vw, 1.35rem);
+      color: #46433A;
+      margin: 0;
+      opacity: var(--sub-opacity, 1);
+    }
+
+    .ink-border-svg {
+      position: absolute;
+      inset: -8px;
+      width: calc(100% + 16px);
+      height: calc(100% + 16px);
+      pointer-events: none;
+    }
+
+    .ink-border-rect {
+      fill: none;
+      stroke: var(--rasura);
+      stroke-width: 2;
+      stroke-dasharray: 2800;
+      stroke-dashoffset: var(--border-offset, 0);
+    }
+  </style>
+</head>
+<body>
+  <div id="brush-stage" aria-hidden="true"></div>
+
+  <main class="scene-layer">
+    <section class="card-frame" aria-label="Cartela do documentário">
+      <svg class="ink-border-svg" viewBox="0 0 800 320" preserveAspectRatio="none" aria-hidden="true">
+        <path class="ink-border-rect" d="M6 10 L792 6 L795 312 L8 315 Z" />
+      </svg>
+
+      <p id="doc-chapter" class="chapter-tag">CAPÍTULO 01</p>
+      <h1 id="doc-title" class="doc-title">
+        A história
+        <span class="strike-wrap">
+          <span id="doc-struck">esquecida</span>
+          <span id="doc-correction" class="correction-above">documentada</span>
+          <svg class="strike-svg" viewBox="0 0 260 18" preserveAspectRatio="none" aria-hidden="true">
+            <path class="strike-path" d="M2 10 Q85 4 170 12 T258 7" />
+          </svg>
+        </span>
+        do arquivo vivo.
+      </h1>
+      <p id="doc-subtitle" class="doc-subtitle">Tocantins · Acervo Documental · 1989 a 2026</p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const isAlpha = params.get("alpha") === "1";
+      const mode = params.get("mode") === "lower-third" ? "lower-third" : "opening";
+
+      if (isAlpha) document.body.classList.add("is-alpha");
+      document.body.classList.add(`mode-${mode}`);
+
+      // Permite customização via query string ou window.__SET_CONFIG
+      function applyConfig(cfg) {
+        if (!cfg) return;
+        if (cfg.chapter !== undefined) document.getElementById("doc-chapter").textContent = cfg.chapter;
+        if (cfg.subtitle !== undefined) document.getElementById("doc-subtitle").textContent = cfg.subtitle;
+        if (cfg.titlePrefix !== undefined || cfg.struckWord !== undefined || cfg.correction !== undefined || cfg.titleSuffix !== undefined) {
+          const prefix = cfg.titlePrefix ?? "A história ";
+          const struck = cfg.struckWord ?? "esquecida";
+          const corr = cfg.correction ?? "documentada";
+          const suffix = cfg.titleSuffix ?? " do arquivo vivo.";
+          const h1 = document.getElementById("doc-title");
+          if (struck) {
+            h1.innerHTML = `${prefix}<span class="strike-wrap"><span>${struck}</span><span class="correction-above">${corr}</span><svg class="strike-svg" viewBox="0 0 260 18" preserveAspectRatio="none" aria-hidden="true"><path class="strike-path" d="M2 10 Q85 4 170 12 T258 7" /></svg></span>${suffix}`;
+          } else {
+            h1.textContent = `${prefix}${suffix}`.trim();
+          }
+        }
+      }
+
+      window.__SET_CONFIG = applyConfig;
+
+      // Estado determinístico do frame atual
+      let currentProgress = 0;
+
+      function clamp01(v) {
+        return Math.max(0, Math.min(1, v));
+      }
+
+      function easeOutCubic(x) {
+        return 1 - Math.pow(1 - clamp01(x), 3);
+      }
+
+      // Instância p5.js + p5.brush determinística (noLoop + redraw por seek)
+      let p5Instance = null;
+      if (window.p5) {
+        p5Instance = new p5((p) => {
+          p.setup = function () {
+            const c = p.createCanvas(window.innerWidth, window.innerHeight, p.WEBGL);
+            c.parent("brush-stage");
+            p.noLoop();
+            if (window.brush && typeof brush.load === "function") {
+              brush.load();
+            }
+          };
+
+          p.draw = function () {
+            p.randomSeed(1337);
+            p.noiseSeed(1337);
+            if (isAlpha) {
+              p.clear();
+            } else {
+              p.background("#F2EBDD");
+            }
+
+            const w = p.width;
+            const h = p.height;
+            const washProgress = easeOutCubic(currentProgress / 0.45);
+            if (washProgress <= 0.01) return;
+
+            p.push();
+            p.translate(-w / 2, -h / 2);
+
+            if (window.brush && typeof brush.fill === "function") {
+              // Mancha orgânica de aquarela atrás da cartela
+              brush.noStroke();
+              brush.fill("#D8CBB3", 85 * washProgress);
+              brush.fillBleed(0.35);
+              const bx = mode === "lower-third" ? w * 0.05 : w * 0.06;
+              const by = mode === "lower-third" ? h * 0.72 : h * 0.25;
+              brush.rect(bx, by, w * 0.56 * washProgress, h * 0.22);
+
+              brush.set("2B", "#A64B3C", 1.8);
+              brush.line(bx, by - 10, bx + w * 0.34 * washProgress, by - 14);
+            } else {
+              // Fallback vetorial determinístico se CDN p5.brush estiver offline
+              p.noStroke();
+              p.fill(216, 203, 179, 110 * washProgress);
+              const bx = mode === "lower-third" ? w * 0.05 : w * 0.06;
+              const by = mode === "lower-third" ? h * 0.72 : h * 0.25;
+              p.rect(bx, by, w * 0.56 * washProgress, h * 0.22);
+            }
+            p.pop();
+          };
+        });
+      }
+
+      // API determinística invocada frame-a-frame pelo Playwright
+      window.__SEEK = function (frame, fps, totalFrames) {
+        const total = Math.max(1, totalFrames || fps * 3);
+        const t = clamp01(frame / Math.max(1, total - 1));
+        currentProgress = t;
+
+        const root = document.documentElement.style;
+        const cardIn = easeOutCubic(t / 0.22);
+        const tagIn = easeOutCubic((t - 0.1) / 0.2);
+        const titleIn = easeOutCubic((t - 0.16) / 0.25);
+        const strikeIn = easeOutCubic((t - 0.42) / 0.26);
+        const corrIn = easeOutCubic((t - 0.56) / 0.2);
+        const subIn = easeOutCubic((t - 0.62) / 0.22);
+        const borderIn = easeOutCubic((t - 0.08) / 0.45);
+
+        root.setProperty("--card-opacity", cardIn.toFixed(4));
+        root.setProperty("--card-y", `${((1 - cardIn) * 18).toFixed(2)}px`);
+        root.setProperty("--tag-opacity", tagIn.toFixed(4));
+        root.setProperty("--title-opacity", titleIn.toFixed(4));
+        root.setProperty("--strike-offset", `${((1 - strikeIn) * 320).toFixed(2)}`);
+        root.setProperty("--correction-opacity", corrIn.toFixed(4));
+        root.setProperty("--sub-opacity", subIn.toFixed(4));
+        root.setProperty("--border-offset", `${((1 - borderIn) * 2800).toFixed(2)}`);
+
+        if (p5Instance) {
+          p5Instance.redraw();
+        }
+      };
+
+      // Estado inicial visível se aberto manualmente no navegador
+      window.__SEEK(24, 30, 30);
+    })();
+  </script>
+</body>
+</html>

@@ -686,6 +686,60 @@ button:disabled {
   margin: 0;
 }
 
+.concierge-strip {
+  margin-top: 1.5rem;
+  border: 1.5px solid var(--graphite);
+  background: var(--paper);
+  padding: 1.45rem;
+}
+
+.concierge-strip h3 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin: 0 0 0.35rem;
+}
+
+.concierge-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.concierge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+}
+
+.concierge-label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--pencil-ink);
+  min-width: 118px;
+}
+
+.concierge-pill {
+  border: 1px solid var(--aged);
+  background: var(--paper-soft);
+  color: var(--graphite);
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  padding: 0.45rem 0.78rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.concierge-pill:hover {
+  border-color: var(--graphite);
+  background: var(--aged);
+}
+
 /* Instalação e Extras */
 .install-grid {
   display: grid;
@@ -707,6 +761,10 @@ button:disabled {
   font-size: 1.45rem;
   font-weight: 400;
   margin: 0;
+}
+
+.install-card--wide {
+  grid-column: 1 / -1;
 }
 
 .code-block {

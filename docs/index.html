@@ -129,12 +129,12 @@
           </div>
           <div class="gate-card-body">
             <span class="gate-badge">Gate 2 · STOP AND WAIT</span>
-            <h3 class="gate-heading"><span class="hand-underline">Caça por Pedaços + Regras</span></h3>
-            <p>Salve de 8 a 12 prints na pasta <code>referencias/</code> divididos por peça, gere o <code>regras.md</code> e pode o que não curtiu:</p>
+            <h3 class="gate-heading"><span class="hand-underline">Caça Guiada + Regras</span></h3>
+            <p>No <strong>Modo Guia</strong>, o agente te manda links clicáveis por etapa e arquiva o que você jogar no chat direto em <code>referencias/</code>:</p>
             <ul class="gate-list">
-              <li><strong>Macro (<code>home/</code>):</strong> <code>awwwards.com</code>, <code>minimal.gallery</code>, <code>scrolltide.co</code>, <code>are.na</code>, <code>godly.website</code>.</li>
+              <li><strong>Macro (<code>home/</code>):</strong> <code>awwwards.com</code>, <code>minimal.gallery</code>, <code>scrolltide.co</code>.</li>
+              <li><strong>Fontes e Paleta:</strong> <code>fontshare.com</code>, <code>uncut.wtf</code>, <code>realtimecolors.com</code>, <code>are.na</code>.</li>
               <li><strong>Os Pedaços:</strong> <code>navbar.gallery</code> (<code>menu/</code>), <code>footer.design</code> (<code>rodape/</code>), <code>404s.design</code> (<code>404/</code>).</li>
-              <li><strong>Fluxos UX:</strong> <code>mobbin.com</code>, <code>refero.design</code>, <code>cosmos.so</code>.</li>
             </ul>
             <p>O agente lê os prints e escreve o <code>regras.md</code>. <strong>Você lê, apaga o que destoa e salva.</strong></p>
           </div>
@@ -166,12 +166,12 @@
           </div>
           <div class="gate-card-body">
             <span class="gate-badge">Gate 4 · BESPOKE ASSETS</span>
-            <h3 class="gate-heading"><span class="hand-underline">Arte + Primitivas Adaptadas</span></h3>
-            <p>Combine arte autoral com componentes prontos reskinados para as cores do seu <code>regras.md</code>:</p>
+            <h3 class="gate-heading"><span class="hand-underline">Arte, Primitivas &amp; Vídeo</span></h3>
+            <p>Combine arte autoral, componentes reskinados para o <code>regras.md</code> e exportação de cartelas em vídeo:</p>
             <ul class="gate-list">
               <li><strong>Orgânico e Vetorial:</strong> <code>watercolor-obj-p5</code> (<code>p5.brush</code>) e <code>@lottiefiles/creator-mcp</code>.</li>
-              <li><strong>Componentes (<code>componentes/</code>):</strong> <code>21st.dev</code> (<code>Copy prompt</code>), <code>shadcn/ui</code> e <code>Aceternity UI</code> adaptados ao tema.</li>
-              <li><strong>Motion JS:</strong> <code>animejs.com</code> para transições e sequências em código.</li>
+              <li><strong>Componentes (<code>componentes/</code>):</strong> <code>21st.dev</code> (<code>Copy prompt</code>), <code>shadcn/ui</code>, <code>Aceternity</code> e <code>Anime.js</code>.</li>
+              <li><strong>Documentário (<code>doc-motion/</code>):</strong> exporta aberturas e lower-thirds frame a frame com canal alfa (ProRes 4444 / MP4).</li>
             </ul>
           </div>
         </article>
@@ -210,6 +210,8 @@
           <pre class="code-block">meu-novo-site/
 ├── referencias/
 │   ├── home/         # awwwards, minimal.gallery, scrolltide
+│   ├── fontes/       # fontshare, google fonts, uncut.wtf
+│   ├── paleta/       # realtimecolors, are.na, cosmos.so
 │   ├── menu/         # navbar.gallery
 │   ├── rodape/       # footer.design
 │   ├── 404/          # 404s.design
@@ -246,6 +248,49 @@
             segredo: leia regras.md, apague o que não curtiu e salve antes do pedido curto.
           </p>
         </article>
+      </div>
+
+      <div class="concierge-strip" aria-label="Estações clicáveis de garimpo guiado">
+        <span class="gate-badge">MODO GUIA · CLIQUE E ESCOLHA POR ESTAÇÃO</span>
+        <h3>Estações de Garimpo Guiado</h3>
+        <p style="margin: 0;">Entre em uma estação abaixo, escolha o que gostar e jogue o print ou link direto no chat para a skill organizar em <code>referencias/</code>:</p>
+
+        <div class="concierge-rows">
+          <div class="concierge-row">
+            <span class="concierge-label">home/</span>
+            <a class="concierge-pill" href="https://www.awwwards.com" target="_blank" rel="noopener noreferrer">Awwwards</a>
+            <a class="concierge-pill" href="https://minimal.gallery" target="_blank" rel="noopener noreferrer">Minimal Gallery</a>
+            <a class="concierge-pill" href="https://scrolltide.co" target="_blank" rel="noopener noreferrer">Scrolltide</a>
+            <a class="concierge-pill" href="https://godly.website" target="_blank" rel="noopener noreferrer">Godly</a>
+          </div>
+          <div class="concierge-row">
+            <span class="concierge-label">fontes/</span>
+            <a class="concierge-pill" href="https://www.fontshare.com" target="_blank" rel="noopener noreferrer">Fontshare</a>
+            <a class="concierge-pill" href="https://fonts.google.com" target="_blank" rel="noopener noreferrer">Google Fonts</a>
+            <a class="concierge-pill" href="https://uncut.wtf" target="_blank" rel="noopener noreferrer">Uncut.wtf</a>
+            <a class="concierge-pill" href="https://www.fontpair.co" target="_blank" rel="noopener noreferrer">Fontpair</a>
+          </div>
+          <div class="concierge-row">
+            <span class="concierge-label">paleta/</span>
+            <a class="concierge-pill" href="https://www.realtimecolors.com" target="_blank" rel="noopener noreferrer">Realtime Colors</a>
+            <a class="concierge-pill" href="https://www.are.na" target="_blank" rel="noopener noreferrer">Are.na</a>
+            <a class="concierge-pill" href="https://www.cosmos.so" target="_blank" rel="noopener noreferrer">Cosmos</a>
+            <a class="concierge-pill" href="https://savee.it" target="_blank" rel="noopener noreferrer">Savee</a>
+          </div>
+          <div class="concierge-row">
+            <span class="concierge-label">pedacos/</span>
+            <a class="concierge-pill" href="https://www.navbar.gallery" target="_blank" rel="noopener noreferrer">Navbar Gallery (menu)</a>
+            <a class="concierge-pill" href="https://www.footer.design" target="_blank" rel="noopener noreferrer">Footer.design (rodapé)</a>
+            <a class="concierge-pill" href="https://404s.design" target="_blank" rel="noopener noreferrer">404s.design (erro 404)</a>
+          </div>
+          <div class="concierge-row">
+            <span class="concierge-label">componentes/</span>
+            <a class="concierge-pill" href="https://21st.dev" target="_blank" rel="noopener noreferrer">21st.dev</a>
+            <a class="concierge-pill" href="https://ui.shadcn.com" target="_blank" rel="noopener noreferrer">shadcn/ui</a>
+            <a class="concierge-pill" href="https://ui.aceternity.com" target="_blank" rel="noopener noreferrer">Aceternity UI</a>
+            <a class="concierge-pill" href="https://animejs.com" target="_blank" rel="noopener noreferrer">Anime.js</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -323,6 +368,15 @@ npx skills@latest add morikyl/skills --skill watercolor-obj watercolor-obj-p5</p
             <button class="btn-outline" type="button" data-copy-target="cmd-mcp">Copiar JSON</button>
           </div>
         </div>
+
+        <div class="install-card install-card--wide">
+          <h3>3. Modo Documentário em Vídeo (<code>doc-motion/</code> embutido)</h3>
+          <p>Exporte cartelas de abertura e lower-thirds em HTML + SVG + <code>p5.brush</code> frame a frame com fundo transparente real (<code>ProRes 4444 .mov</code> ou <code>MP4</code>):</p>
+          <pre id="cmd-doc-motion" class="code-block">python doc-motion/tools/render_doc.py --mode opening --alpha --format prores --fps 30 --duration 3.0 --config doc-motion/scenes/abertura.json --out ./render_out</pre>
+          <div>
+            <button class="btn-outline" type="button" data-copy-target="cmd-doc-motion">Copiar comando vídeo</button>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -332,6 +386,7 @@ npx skills@latest add morikyl/skills --skill watercolor-obj watercolor-obj-p5</p
     <div class="footer-links">
       <a href="https://github.com/santanaluiz181-cell/human-craft-frontend/blob/main/SKILL.md" target="_blank" rel="noopener noreferrer">SKILL.md</a>
       <a href="https://github.com/santanaluiz181-cell/human-craft-frontend/blob/main/DESIGN.md" target="_blank" rel="noopener noreferrer">DESIGN.md</a>
+      <a href="https://github.com/santanaluiz181-cell/aesthetic-thief" target="_blank" rel="noopener noreferrer">aesthetic-thief</a>
       <a href="https://github.com/santanaluiz181-cell/human-craft-frontend" target="_blank" rel="noopener noreferrer">Repositório GitHub</a>
     </div>
   </footer>

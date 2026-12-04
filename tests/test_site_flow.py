@@ -16,22 +16,30 @@ class TestSiteFlow(unittest.TestCase):
         with self.assertRaises(ValueError):
             init_site_flow("   ")
 
-    def test_scaffolds_referencias_and_regras_md(self):
+    def test_scaffolds_7_guided_folders_and_regras_md(self):
+        expected_folders = {"home", "fontes", "paleta", "menu", "rodape", "404", "componentes"}
+        self.assertEqual(set(SUBFOLDER_NOTES.keys()), expected_folders)
+
         with tempfile.TemporaryDirectory() as tmp:
             res = init_site_flow(tmp)
             self.assertTrue(os.path.isfile(res["regras_path"]))
-            for sub in SUBFOLDER_NOTES:
+            for sub in expected_folders:
                 sub_path = os.path.join(tmp, "referencias", sub)
                 self.assertTrue(os.path.isdir(sub_path), f"Missing folder {sub}")
                 self.assertTrue(os.path.isfile(os.path.join(sub_path, "README.txt")))
 
             with open(res["regras_path"], "r", encoding="utf-8") as f:
                 content = f.read()
-            self.assertIn("navbar.gallery", content)
-            self.assertIn("footer.design", content)
-            self.assertIn("404s.design", content)
-            self.assertIn("21st.dev", content)
-            self.assertIn("Le regras.md, usa a pasta referencias/ e cria a pagina.", content)
+            for marker in (
+                "fontshare.com",
+                "realtimecolors.com",
+                "navbar.gallery",
+                "footer.design",
+                "404s.design",
+                "21st.dev",
+                "Le regras.md, usa a pasta referencias/ e cria a pagina.",
+            ):
+                self.assertIn(marker, content)
 
     def test_refuses_overwrite_existing_regras_without_force(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -60,6 +68,9 @@ class TestSiteFlow(unittest.TestCase):
             os.path.join("docs", "js", "app.js"),
             os.path.join("docs", "js", "pencil-mascot.js"),
             os.path.join("tools", "init_site_flow.py"),
+            os.path.join("doc-motion", "README.md"),
+            os.path.join("doc-motion", "templates", "title-card.html"),
+            os.path.join("doc-motion", "tools", "render_doc.py"),
         ]
         offending = []
         for rel in paths:
